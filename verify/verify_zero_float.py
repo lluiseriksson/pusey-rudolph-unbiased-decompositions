@@ -1,8 +1,9 @@
 """Exact zero-float verification for the Pusey-Rudolph Unbiased Decompositions paper.
 
-Verifies all exact algebraic identities, rational witnesses, parity obstructions,
+Verifies exact algebraic identities, rational witnesses, parity obstructions,
 critical-angle threshold theta* = pi/3, and quantitative variance/trace-distance bounds
-using exclusively exact integer/rational/symbolic arithmetic (zero IEEE-754 floats).
+using exclusively exact integer/rational/symbolic arithmetic (syntactically audited
+via AST for zero float literals, float/evalf/n calls, and float library imports).
 """
 
 import ast
@@ -144,9 +145,7 @@ def verify_theorem1_commuting_and_projector_exact() -> dict:
         results.append({"d": d, "m": len(psi_states), "n": len(phi_states), "c": str(c)})
 
     # 1b. Exact non-commuting projector-arbitrary example in d=3:
-    # sigma = (1/2)(|0><0| + |1><1|), rho non-commuting with off-diagonal coupling to |2>!
-    # Choose rho = (1/2)|u1><u1| + (1/2)|u2><u2| with |u1> = (sqrt(3)/2, 0, 1/2), |u2> = (0, 1/2, sqrt(3)/2)
-    # Check: P rho P = diag(3/8, 1/8, 0), and <u1|u2> = sqrt(3)/4 != 0 (non-commuting!).
+    # sigma = (1/2)(|0><0| + |1><1|), rho non-commuting with off-diagonal coupling to |2>.
     u1 = sp.Matrix([sp.sqrt(3) / 2, 0, sp.Rational(1, 2)])
     u2 = sp.Matrix([0, sp.Rational(1, 2), sp.sqrt(3) / 2])
     rho_nc = sp.Rational(1, 2) * (u1 * u1.H) + sp.Rational(1, 2) * (u2 * u2.H)
@@ -154,20 +153,13 @@ def verify_theorem1_commuting_and_projector_exact() -> dict:
     assert sp.simplify(rho_nc * sig_nc - sig_nc * rho_nc) != sp.zeros(3, 3)
     c_nc = sp.simplify(sp.trace(rho_nc * sig_nc))
     assert c_nc == sp.Rational(1, 4)
-    # Exact simultaneous basis on supp(sigma): |z1>=|0>, |z2>=|1>, lam1=3/16, lam2=1/16
-    # |w1> = sqrt(1/2)|u1>, |w2> = sqrt(1/2)|u2>, r1=1/2, r2=1/2, s1=3/8 > 1/4, s2=1/8 < 1/4!
-    # <w1|w2> = sqrt(3)/8 (real positive), so choose e^{i theta} = i => Re(i <w1|w2>) = 0!
-    # Forest edge (1, 2): t_12 = (1/4 - 1/8)/(3/8 - 1/8) = 1/2, w_12 = 1.
-    # Lift phases: eta_1 = 1, eta_2 = i * e^{i theta} = i * i = -1!
     psi_nc = [
         sp.sqrt(sp.Rational(1, 2)) * u1 + alpha * sp.I * sp.sqrt(sp.Rational(1, 2)) * u2
         for alpha in (1, -1)
     ]
-    # Check norms and reconstruction of rho_nc
     for v in psi_nc:
         assert sp.simplify((v.H * v)[0] - 1) == 0
     assert sp.simplify(sp.Rational(1, 2) * (psi_nc[0] * psi_nc[0].H + psi_nc[1] * psi_nc[1].H) - rho_nc) == sp.zeros(3, 3)
-    # sigma decomposition with eta_1 = 1, eta_2 = -1 and H_2:
     phi_nc = [
         (sp.Matrix([1, 0, 0]) - sp.Matrix([0, 1, 0])) / sp.sqrt(2),
         (sp.Matrix([1, 0, 0]) + sp.Matrix([0, 1, 0])) / sp.sqrt(2),
@@ -181,7 +173,6 @@ def verify_theorem1_commuting_and_projector_exact() -> dict:
 
 def verify_theorem2_parity_and_even_witnesses() -> dict:
     """Verify Theorem 2 even-rank minimal witnesses (r=4, r=6) and (3,4) witness for r=3."""
-    # Exact trine vectors in W = span{|1>, |2>}
     c120 = sp.Rational(-1, 2)
     s120 = sp.sqrt(3) / 2
     u_trine = [
@@ -189,7 +180,6 @@ def verify_theorem2_parity_and_even_witnesses() -> dict:
         sp.Matrix([c120, s120]),
         sp.Matrix([c120, -s120]),
     ]
-    # Verify |psi_i> for P1 = diag(1/3, 1/3, 1/3, 0, ...)
     # Check r = 3 with (3, 4) unbiased decomposition
     psi_r3 = [
         sp.Matrix([1 / sp.sqrt(3), sp.sqrt(sp.Rational(2, 3)) * u[0], sp.sqrt(sp.Rational(2, 3)) * u[1], 0])
@@ -198,7 +188,6 @@ def verify_theorem2_parity_and_even_witnesses() -> dict:
     P1_4 = sp.diag(sp.Rational(1, 3), sp.Rational(1, 3), sp.Rational(1, 3), 0)
     P2_3 = sp.diag(0, sp.Rational(1, 3), sp.Rational(1, 3), sp.Rational(1, 3))
     assert sp.simplify(sum((v * v.H for v in psi_r3), sp.zeros(4, 4)) / 3 - P1_4) == sp.zeros(4, 4)
-    # 4-state decomposition of P2_3 using |+i> = (|1>+i|2>)/sqrt(2), |-i> = (|1>-i|2>)/sqrt(2)
     phi_r3_4 = []
     for sgn_i in (1, -1):
         for alpha in (1, -1):
@@ -253,7 +242,6 @@ def verify_theorem3_critical_angle() -> dict:
     """Verify Theorem 3 exact critical-angle family (theta in [0, pi/3]) symbolically."""
     c_th = sp.Symbol("c_th", positive=True)  # cos(theta) in [1/2, 1]
     s_th = sp.sqrt(1 - c_th**2)
-    # Set cos(gamma) = -1 / (2 c_th), sin(gamma) = sqrt(4 c_th^2 - 1) / (2 c_th)
     e_ig = (-1 + sp.I * sp.sqrt(4 * c_th**2 - 1)) / (2 * c_th)
     c120 = sp.Rational(-1, 2)
     s120 = sp.sqrt(3) / 2
@@ -278,12 +266,10 @@ def verify_theorem3_critical_angle() -> dict:
     Q1 = sp.diag(sp.Rational(1, 3), sp.Rational(1, 3), sp.Rational(1, 3), 0)
     e2p = sp.Matrix([0, 0, c_th, s_th])
     Q2 = (sp.diag(1, 1, 0, 0) + e2p * e2p.T) / 3
-    # Verify exact reconstruction using |e_ig|^2 = 1 for c_th >= 1/2
     e_ig_conj = (-1 - sp.I * sp.sqrt(4 * c_th**2 - 1)) / (2 * c_th)
     assert sp.simplify(e_ig * e_ig_conj - 1) == 0
     rec1 = sum((v * v.T for v in psi_list), sp.zeros(4, 4)) / 3
     assert sp.simplify(rec1 - Q1) == sp.zeros(4, 4)
-    # Build conjugate explicitly for symbolic check (since c_th >= 1/2 real)
     phi_conj = [
         sp.Matrix([
             sp.sqrt(sp.Rational(2, 3)) * e_ig_conj * u[0],
@@ -315,16 +301,44 @@ def verify_theorem4_quantitative_gap() -> dict:
     p = u * v + v * w + w * u
     q = u * v * w
     r1, r2, r3 = 1 - u, 1 - v, u + v
-    # 1. Exact triangle identities
+
+    # 1. Exact triangle frame-matrix derivation in P_X = R^2:
+    # x1 = (r1, 0), x2 = (cx, sy), x3 = -(x1 + x2), where r1*cx = (r3^2 - r1^2 - r2^2)/2
+    # and (r1*sy)^2 = r1^2*r2^2 - (r1*cx)^2 = 4*u*v*w = 4*q (Heron's formula).
     T = sp.expand(r1**2 + r2**2 + r3**2)
     assert sp.expand(T - (2 - 2 * p)) == 0
-    x1x2 = (r3**2 - r1**2 - r2**2) / 2
-    norm_a2 = sp.expand((r1 - r3) ** 2 * r1**2 + (r2 - r3) ** 2 * r2**2 + 2 * (r1 - r3) * (r2 - r3) * x1x2)
+    cx = (r3**2 - r1**2 - r2**2) / (2 * r1)
+    assert sp.simplify(r1**2 * r2**2 - (r1 * cx) ** 2 - 4 * q) == 0
+    sy = sp.Symbol("sy", real=True)
+    sy2_sub = 4 * q / r1**2
+    x1 = sp.Matrix([r1, 0])
+    x2 = sp.Matrix([cx, sy])
+    x3 = -(x1 + x2)
+    assert sp.simplify(sp.expand((x1.T * x1)[0]) - r1**2) == 0
+    assert sp.simplify(sp.expand((x2.T * x2)[0]).subs(sy**2, sy2_sub) - r2**2) == 0
+    assert sp.simplify(sp.expand((x3.T * x3)[0]).subs(sy**2, sy2_sub) - r3**2) == 0
+
+    X_mat = x1 * x1.T + x2 * x2.T + x3 * x3.T
+    a_vec = r1 * x1 + r2 * x2 + r3 * x3
+    A_mat = sp.Matrix([
+        [T, a_vec[0], a_vec[1]],
+        [a_vec[0], X_mat[0, 0], X_mat[0, 1]],
+        [a_vec[1], X_mat[1, 0], X_mat[1, 1]],
+    ])
+    assert sp.simplify(sp.expand(X_mat.trace()).subs(sy**2, sy2_sub) - T) == 0
+    det2_X = sp.simplify(sp.expand(X_mat.det()).subs(sy**2, sy2_sub))
+    det3_A = sp.simplify(sp.expand(A_mat.det()).subs(sy**2, sy2_sub))
+    norm_a2 = sp.simplify(sp.expand((a_vec.T * a_vec)[0]).subs(sy**2, sy2_sub))
+    assert sp.expand(det2_X - 12 * q) == 0
+    assert sp.expand(det3_A - 16 * q) == 0
     assert sp.expand(norm_a2 - 4 * (p**2 - 3 * q)) == 0
-    # 2. Exact Heron determinant identity: det_2(X) = 12 q, det_3(A) = 16 q, so T - a^T X^{-1} a = 4/3
-    # Algebraically: det_2(X) * (2 - 2p) - det_3(A) = 12q(2-2p) - 16q = 8q(1-3p) = 12q * (2/3)(1-3p)
-    assert sp.expand(12 * q * (2 - 2 * p) - 16 * q - 12 * q * sp.Rational(2, 3) * (1 - 3 * p)) == 0
-    # 3. Exact boundary perfect-square identity at u = v = (1+x)/3, w = (1-2x)/3
+    # Adjugate Schur complement: det_2(X) * (T - a^T X^{-1} a) = det_2(X)*T - a^T adj(X) a = (4/3)*det_2(X)
+    X_adj = sp.Matrix([[X_mat[1, 1], -X_mat[0, 1]], [-X_mat[1, 0], X_mat[0, 0]]])
+    schur_num = sp.simplify(sp.expand(T * X_mat.det() - (a_vec.T * X_adj * a_vec)[0]).subs(sy**2, sy2_sub))
+    assert sp.expand(schur_num - sp.Rational(4, 3) * det2_X) == 0
+    assert sp.expand(det2_X * (2 - 2 * p) - det3_A - det2_X * sp.Rational(2, 3) * (1 - 3 * p)) == 0
+
+    # 2. Exact boundary perfect-square identity at u = v = (1+x)/3, w = (1-2x)/3
     x = sp.Symbol("x", real=True)
     p_b = sp.expand(((1 + x) / 3) ** 2 + 2 * ((1 + x) / 3) * ((1 - 2 * x) / 3))
     q_b = sp.expand(((1 + x) / 3) ** 2 * ((1 - 2 * x) / 3))
@@ -332,12 +346,22 @@ def verify_theorem4_quantitative_gap() -> dict:
     assert sp.expand(sp.Rational(2, 3) * (1 - 3 * p_b) - sp.Rational(2, 3) * x**2) == 0
     disc_b = sp.expand((1 - p_b) ** 2 - 12 * q_b)
     assert sp.expand(disc_b - (x * (x + 4) / 3) ** 2) == 0
-    # 4. Exact 4t-cancellation and quartic identity
-    m, t = sp.symbols("m t", real=True)
+
+    # 3. Exact 4t-cancellation, Step 4 positivity inequality, and quartic identity
+    assert sp.Rational(17, 18) ** 2 > sp.Rational(8, 9)
+    m, t, S_rt = sp.symbols("m t S_rt", real=True)
+    A_expr = (1 - 2 * m) ** 2
+    B_t = S_rt - (m**2 - t)
+    B_0 = (1 - 2 * m) - m**2
+    expr_4t = sp.expand(4 * t + B_t**2).subs(S_rt**2, A_expr - 4 * t)
+    assert sp.expand(expr_4t - (A_expr - 2 * (m**2 - t) * S_rt + (m**2 - t) ** 2)) == 0
+    diff_4t = sp.expand(expr_4t - B_0**2)
+    assert sp.expand(diff_4t - (2 * (m**2 * (1 - 2 * m) - (m**2 - t) * S_rt) - 2 * m**2 * t + t**2)) == 0
+    assert sp.expand((2 * t * (1 - 2 * m) - 2 * m**2 * t + t**2) - t * (2 * (1 - 2 * m - m**2) + t)) == 0
     quartic = sp.expand(4 + 4 * m**2 + (1 - 2 * m - m**2) ** 2)
     assert sp.expand(quartic - ((m + 1) ** 4 - 8 * (m + 1) + 12)) == 0
-    # 5. Exact global minimum of u^4 - 8u + 12 = (u^2 + 2^(1/3) u + ...)?
-    # Check convexity: second derivative is 12 u^2 >= 0, unique stationary point at u^3 = 2!
+
+    # 4. Exact global minimum of U^4 - 8U + 12 at U* = 2^(1/3)
     U = sp.Symbol("U", positive=True)
     fU = U**4 - 8 * U + 12
     assert sp.diff(fU, U) == 4 * (U**3 - 2)
@@ -350,16 +374,16 @@ def verify_theorem4_quantitative_gap() -> dict:
     assert sp.simplify(var_lb - sp.Rational(2, 27) * (sp.Rational(4, 3) - sp.cbrt(2))) == 0
     delta_gap_lb = sp.simplify(var_lb / 8)
     assert sp.simplify(delta_gap_lb - sp.Rational(1, 108) * (sp.Rational(4, 3) - sp.cbrt(2))) == 0
-    # Verify exact rational bracket 63/50 < 2^(1/3) < 63/50 + 1/1000 => 126/100 = 63/50 -> (63/50)^3 = 250047/125000 > 2!
-    # Wait: (63/50)^3 = 250047/125000 = 2.000376 > 2, so 2^(1/3) < 63/50 = 1.26 < 4/3!
-    # Even tighter: (62996/50000)^3 < 2 < (62997/50000)^3
+
+    # 5. Exact rational cube-root bracket and certified rational lower bound
     lo_cbrt2 = Fraction(62996, 50000)
     hi_cbrt2 = Fraction(62997, 50000)
     assert lo_cbrt2**3 < 2 < hi_cbrt2**3
     var_lb_rat = Fraction(2, 27) * (Fraction(4, 3) - hi_cbrt2)
+    assert var_lb_rat == Fraction(11009, 2025000)
     assert var_lb_rat > Fraction(543, 100000)
-    # 6. Exact achieved (3,3) witness for (P1, P2):
-    # P1: trine on W; P2: |+i>, (|-i> + |3>)/sqrt(2), (|-i> - |3>)/sqrt(2)
+
+    # 6. Exact achieved (3,3) witness for (P1, P2)
     c120 = sp.Rational(-1, 2)
     s120 = sp.sqrt(3) / 2
     u_trine = [sp.Matrix([1, 0]), sp.Matrix([c120, s120]), sp.Matrix([c120, -s120])]

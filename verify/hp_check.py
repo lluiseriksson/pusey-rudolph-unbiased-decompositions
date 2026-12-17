@@ -1,30 +1,66 @@
-"""50-digit mpmath precision verification for Pusey-Rudolph Unbiased Decompositions."""
+"""50-digit mpmath precision verification for Pusey-Rudolph Unbiased Decompositions.
+
+Works at 60 decimal digits in mpmath, asserts 50-digit algebraic self-consistency checks,
+and asserts exact 12-decimal-place rounding for all 10 constants reported in Table 2.
+"""
 
 import sys
 import mpmath as mp
 
-mp.mp.dps = 60  # work at 60 digits, assert to 50 digits
+mp.mp.dps = 60  # work at 60 digits, assert to 50+ digits
 
 
-def check_theorem4_constants() -> dict:
+TABLE2_EXPECTED_12DP = {
+    "theta_star": "1.047197551197",
+    "x_star": "0.259921049895",
+    "trAB_lb": "1.973543866947",
+    "var_lb": "0.005437946921",
+    "var_lb_rat": "0.005436543210",
+    "var_ach": "0.006172839506",
+    "delta_max": "0.881917103688",
+    "delta_gap_lb": "0.000679743365",
+    "delta_ub": "0.881237360323",
+    "delta_ach": "0.880746146426",
+}
+
+
+def assert_exact_12dp(name: str, val: mp.mpf, expected: str) -> None:
+    """Assert that val rounds to exact 12-decimal-place string expected."""
+    scaled_expected = int(expected.replace(".", ""))
+    scaled_actual = int(mp.nint(val * mp.mpf("1e12")))
+    assert scaled_actual == scaled_expected, (
+        f"12-dp mismatch for {name}: actual={mp.nstr(val, 20)}, expected={expected}"
+    )
+    assert abs(val - mp.mpf(expected)) < mp.mpf("0.5e-12")
+
+
+def check_table2_and_theorem4_constants() -> dict:
+    theta_star = mp.pi / 3
     cbrt2 = mp.cbrt(2)
+    x_star = cbrt2 - 1
     trAB_lb = mp.mpf(8) / 3 * (2 - cbrt2)
     var_lb = mp.mpf(2) / 27 * (mp.mpf(4) / 3 - cbrt2)
+    var_lb_rat = mp.mpf(11009) / 2025000
     var_ach = mp.mpf(1) / 162
     delta_max = mp.sqrt(7) / 3
     delta_gap_lb = var_lb / 8
     delta_ub = delta_max - delta_gap_lb
     delta_ach = (mp.sqrt(6) + mp.sqrt(30)) / 9
-    delta_gap_ach = delta_max - delta_ach
 
+    # 50-digit algebraic self-consistency checks
+    assert abs(mp.cos(theta_star) - mp.mpf(1) / 2) < mp.mpf("1e-55")
+    assert abs((2 + mp.cos(theta_star) ** 2) / 9 - mp.mpf(1) / 4) < mp.mpf("1e-55")
+    assert abs(cbrt2**3 - 2) < mp.mpf("1e-55")
+    assert abs(var_lb_rat - mp.mpf(2) / 27 * (mp.mpf(4) / 3 - mp.mpf(62997) / 50000)) < mp.mpf("1e-55")
     assert trAB_lb > mp.mpf(16) / 9
-    assert var_lb > 0 and var_lb < var_ach
+    assert var_lb_rat < var_lb < var_ach
     assert delta_ach < delta_ub < delta_max
+
     # Check x* = cbrt(2) - 1 minimizes P(x) = (4/9)*(x^4 + 4x^3 + 6x^2 - 4x + 5)
-    x_star = cbrt2 - 1
     P_xstar = mp.mpf(4) / 9 * (x_star**4 + 4 * x_star**3 + 6 * x_star**2 - 4 * x_star + 5)
     assert abs(P_xstar - trAB_lb) < mp.mpf("1e-55")
-    # Check Taylor strong-concavity bound sqrt(1-t) <= sqrt(1-c) - (t-c)/(2*sqrt(1-c)) - (1/8)*(t-c)^2
+
+    # Check Taylor strong-concavity bound at 101 grid points for c = 2/9
     c = mp.mpf(2) / 9
     for k in range(0, 101):
         t = mp.mpf(k) / 100
@@ -32,18 +68,22 @@ def check_theorem4_constants() -> dict:
         rhs = mp.sqrt(1 - c) - (t - c) / (2 * mp.sqrt(1 - c)) - (t - c) ** 2 / 8
         assert lhs <= rhs + mp.mpf("1e-55")
 
-    return {
-        "cbrt2": mp.nstr(cbrt2, 20),
-        "x_star": mp.nstr(x_star, 20),
-        "trAB_lb": mp.nstr(trAB_lb, 20),
-        "var_lb": mp.nstr(var_lb, 20),
-        "var_ach": mp.nstr(var_ach, 20),
-        "delta_max": mp.nstr(delta_max, 20),
-        "delta_gap_lb": mp.nstr(delta_gap_lb, 20),
-        "delta_ub": mp.nstr(delta_ub, 20),
-        "delta_ach": mp.nstr(delta_ach, 20),
-        "delta_gap_ach": mp.nstr(delta_gap_ach, 20),
+    values = {
+        "theta_star": theta_star,
+        "x_star": x_star,
+        "trAB_lb": trAB_lb,
+        "var_lb": var_lb,
+        "var_lb_rat": var_lb_rat,
+        "var_ach": var_ach,
+        "delta_max": delta_max,
+        "delta_gap_lb": delta_gap_lb,
+        "delta_ub": delta_ub,
+        "delta_ach": delta_ach,
     }
+    for key, expected_str in TABLE2_EXPECTED_12DP.items():
+        assert_exact_12dp(key, values[key], expected_str)
+
+    return {k: mp.nstr(v, 20) for k, v in values.items()}
 
 
 def check_theorem3_angle_family_hp() -> None:
@@ -107,7 +147,6 @@ def check_theorem2_even_family_hp() -> None:
             for t in range(1, k):
                 vm[k + 1 + t] = (omega ** (j * t)) / mp.sqrt(k)
             phi.append(vm)
-        # Check P2 reconstruction
         P2_rec = mp.zeros(d, d)
         for v in phi:
             for a in range(d):
@@ -125,7 +164,7 @@ def check_theorem2_even_family_hp() -> None:
 
 
 def main() -> int:
-    consts = check_theorem4_constants()
+    consts = check_table2_and_theorem4_constants()
     check_theorem3_angle_family_hp()
     check_theorem2_even_family_hp()
     for k, v in consts.items():

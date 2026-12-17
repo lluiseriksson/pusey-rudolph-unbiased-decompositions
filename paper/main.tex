@@ -2,6 +2,7 @@
 
 \usepackage[margin=1in]{geometry}
 \usepackage{microtype}
+\emergencystretch=1.5em
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
 \usepackage{array}
@@ -37,7 +38,7 @@
 \maketitle
 
 \begin{abstract}
-In 2012, Pusey and Rudolph (\emph{Phys.\ Rev.\ A} 86, 044301) studied minimum-error quantum state discrimination between two mixed states $\rho$ and $\sigma$ aided by classical side information specifying pure-state preparations, proving the upper bound $\Delta \le \sqrt{1 - \Tr(\rho\sigma)}$ on the average trace distance and showing that equality holds if and only if $\rho = \sum_{i=1}^m p_i \proj{\psi_i}$ and $\sigma = \sum_{j=1}^n q_j \proj{\phi_j}$ admit \emph{unbiased decompositions} satisfying $\lvert\braket{\psi_i}{\phi_j}\rvert^2 = \Tr(\rho\sigma)$ for all $i,j$. They posed two conjectures: (i) every pair $(\rho,\sigma)$ admits unbiased decompositions, highlighting the commuting case as a notable open problem; and (ii) a stronger conjecture that minimal-rank unbiased decompositions ($m = \rank\rho$, $n = \rank\sigma$) always exist. We resolve the stronger minimal-rank conjecture in the negative across every dimension $d \ge 4$, and we resolve the main conjecture affirmatively across every dimension $d \ge 2$ for all commuting states and all projector-coupled states. Specifically, we prove four unconditional results: (1) whenever $[\sigma, \sigma^{1/2}\rho\sigma^{1/2}] = 0$ on $\mathbb{C}^d$ ($d \ge 2$), which unconditionally covers every commuting pair $[\rho,\sigma]=0$ and every non-commuting pair where $\sigma = P/r_2$ is any normalized orthogonal projector of arbitrary rank $r_2 \ge 1$ and $\rho$ is arbitrary, explicit unbiased decompositions exist with linear sizes $m \le \max(r_1, 2r_1 - 2)$ and $n \le 2^{\lceil \log_2 r_2 \rceil} < 2r_2$ via northwest-corner bipartite forest transport, acyclic phase lifting, and Sylvester-Hadamard averaging; (2) for commuting normalized projectors $P_1 = \frac{1}{3}\sum_{a=0}^2 \proj{a}$ and $P_2^{(r)} = \frac{1}{r}\sum_{a=1}^r \proj{a}$ in $\mathbb{C}^{r+1}$ ($r \ge 3$, embedded in any $\mathbb{C}^d$ with $d \ge r+1$), minimal $(3,r)$ unbiased decompositions exist if and only if $r$ is even, disproving the minimal-rank conjecture in every dimension $d \ge 4$ with open spectral stability $(r-3)\lambda_{\max} < (r-1)\lambda_{\min}$ for every odd $r \ge 3$; (3) for non-commuting rank-3 projectors $(Q_1, Q_2(\theta))$ in $\mathbb{C}^4$ with principal angles $(0,0,\theta)$ and $\theta \in [0,\pi/2]$, minimal $(3,3)$ unbiased decompositions exist if and only if $\theta \in [0,\pi/3]$ ($\cos\theta \ge 1/2$, $\Tr(Q_1 Q_2(\theta)) \ge 1/4$); and (4) for $(P_1, P_2^{(3)})$ in $\mathbb{C}^4$, every minimal $(3,3)$ decomposition incurs overlap variance at least $\frac{2}{27}(\frac{4}{3} - 2^{1/3}) \approx 0.00543795$ and an unconditional operational trace-distance gap $\Delta_{(3,3)}(P_1, P_2^{(3)}) \le \frac{\sqrt{7}}{3} - \frac{1}{108}(\frac{4}{3} - 2^{1/3}) \approx 0.88123736 < \frac{\sqrt{7}}{3} \approx 0.88191710 = \Delta_{\max}(P_1, P_2^{(3)})$. The general main conjecture for arbitrary non-commuting, non-projector pairs remains open.
+In 2012, Pusey and Rudolph (\emph{Phys.\ Rev.\ A} 86, 044301) studied minimum-error quantum state discrimination between two mixed states $\rho$ and $\sigma$ aided by classical side information specifying pure-state preparations, proving the upper bound $\Delta \le \sqrt{1 - \Tr(\rho\sigma)}$ on the average trace distance and showing that equality holds if and only if $\rho = \sum_{i=1}^m p_i \proj{\psi_i}$ and $\sigma = \sum_{j=1}^n q_j \proj{\phi_j}$ admit \emph{unbiased decompositions} satisfying $\lvert\braket{\psi_i}{\phi_j}\rvert^2 = \Tr(\rho\sigma)$ for all $i,j$. They posed two conjectures: (i) every pair $(\rho,\sigma)$ admits unbiased decompositions, highlighting the commuting case as a notable open problem; and (ii) a stronger conjecture that minimal-rank unbiased decompositions ($m = \rank\rho$, $n = \rank\sigma$) always exist. We resolve the stronger minimal-rank conjecture in the negative across every dimension $d \ge 4$, and we resolve the main conjecture affirmatively across every dimension $d \ge 2$ for all commuting states and all projector-coupled states. Specifically, we prove four unconditional results: (1) whenever $[\sigma, \sigma^{1/2}\rho\sigma^{1/2}] = 0$ on $\mathbb{C}^d$ ($d \ge 2$), which unconditionally covers every commuting pair $[\rho,\sigma]=0$ and every non-commuting pair where $\sigma = P/r_2$ is any normalized orthogonal projector of arbitrary rank $r_2 \ge 1$ and $\rho$ is arbitrary, explicit unbiased decompositions exist with linear sizes $m \le \max(r_1, 2r_1 - 2)$ and $n \le 2^{\lceil \log_2 r_2 \rceil} < 2r_2$ via northwest-corner bipartite forest transport, acyclic phase lifting, and Sylvester-Hadamard averaging; (2) for commuting normalized projectors $P_1 = \frac{1}{3}\sum_{a=0}^2 \proj{a}$ and $P_2^{(r)} = \frac{1}{r}\sum_{a=1}^r \proj{a}$ in $\mathbb{C}^{r+1}$ ($r \ge 3$, embedded in any $\mathbb{C}^d$ with $d \ge r+1$), minimal $(3,r)$ unbiased decompositions exist if and only if $r$ is even, disproving the minimal-rank conjecture in every dimension $d \ge 4$ with open spectral stability $(r-3)\lambda_{\max} < (r-1)\lambda_{\min}$ for the complementary block $D$ in $(P_1, \frac{s}{2} I_W \oplus D)$ ($s \in (0,1)$) for every odd $r \ge 3$; (3) for the family of rank-3 normalized projectors $(Q_1, Q_2(\theta))$ in $\mathbb{C}^4$ with principal angles $(0,0,\theta)$ and $\theta \in [0,\pi/2]$ (non-commuting for $0 < \theta < \pi/2$), minimal $(3,3)$ unbiased decompositions exist if and only if $\theta \in [0,\pi/3]$ ($\cos\theta \ge 1/2$, $\Tr(Q_1 Q_2(\theta)) \ge 1/4$); and (4) for $(P_1, P_2^{(3)})$ in $\mathbb{C}^4$, every minimal $(3,3)$ decomposition incurs overlap variance at least $\frac{2}{27}(\frac{4}{3} - 2^{1/3}) \approx 0.00543795$ and an unconditional operational trace-distance gap $\Delta_{(3,3)}(P_1, P_2^{(3)}) \le \frac{\sqrt{7}}{3} - \frac{1}{108}(\frac{4}{3} - 2^{1/3}) \approx 0.88123736 < \frac{\sqrt{7}}{3} \approx 0.88191710 = \Delta_{\max}(P_1, P_2^{(3)})$. The general main conjecture for arbitrary non-commuting, non-projector pairs remains open.
 \end{abstract}
 
 \section{Introduction}
@@ -160,7 +161,7 @@ These vectors are orthonormal, since
 \[
 \braket{e_l}{e_{l'}} = (\lambda_l \lambda_{l'})^{-1/2}\bra{z_l}\sigma^{1/2}\rho\sigma^{1/2}\ket{z_{l'}} = \delta_{l l'}.
 \]
-Extend $\{\ket{e_1},\dots,\ket{e_L}\}$ to an orthonormal basis $\{\ket{e_1},\dots,\ket{e_{r_1}}\}$ of $\supp(\rho)$. For every $k > L$ and every $l \in \{1,\dots,r_2\}$: if $l \le L$, then $\bra{e_k}\rho^{1/2}\sigma^{1/2}\ket{z_l} = \sqrt{\lambda_l}\braket{e_k}{e_l} = 0$; if $l > L$, then $\|\rho^{1/2}\sigma^{1/2}\ket{z_l}\|^2 = \lambda_l = 0$, so $\rho^{1/2}\sigma^{1/2}\ket{z_l} = 0$. Setting $\lambda_k := 0$ for $L < k \le r_1$, we define $\ket{w_k} := \rho^{1/2}\ket{e_k}$ for $1 \le k \le r_1$. Because $\ket{e_k} \in \supp(\rho)$, every $r_k := \|\ket{w_k}\|^2 = \bra{e_k}\rho\ket{e_k}$ is strictly positive, $\sum_{k=1}^{r_1} r_k = \Tr(\rho) = 1$, and $\sum_{k=1}^{r_1}\proj{w_k} = \rho^{1/2} P_{\supp(\rho)}\rho^{1/2} = \rho$. Moreover, for all $1 \le k \le r_1$ and $1 \le l \le r_2$,
+Extend $\{\ket{e_1},\dots,\ket{e_L}\}$ to an orthonormal basis $\{\ket{e_1},\dots,\ket{e_{r_1}}\}$ of $\supp(\rho)$. For every $k > L$ and every $l \in \{1,\dots,r_2\}$: if $l \le L$, then $\bra{e_k}\rho^{1/2}\sigma^{1/2}\ket{z_l} = \sqrt{\lambda_l}\braket{e_k}{e_l} = 0$; if $l > L$, then $\|\rho^{1/2}\sigma^{1/2}\ket{z_l}\|^2 = \lambda_l = 0$, so $\rho^{1/2}\sigma^{1/2}\ket{z_l} = 0$. Setting $\lambda_k := 0$ for $L < k \le r_1$, we define $\ket{w_k} := \rho^{1/2}\ket{e_k}$ for $1 \le k \le r_1$. Because $\ket{e_k} \in \supp(\rho)$, every $\nu_k := \|\ket{w_k}\|^2 = \bra{e_k}\rho\ket{e_k}$ is strictly positive, $\sum_{k=1}^{r_1} \nu_k = \Tr(\rho) = 1$, and $\sum_{k=1}^{r_1}\proj{w_k} = \rho^{1/2} P_{\supp(\rho)}\rho^{1/2} = \rho$. Moreover, for all $1 \le k \le r_1$ and $1 \le l \le r_2$,
 \begin{equation}\label{eq:wk-zl}
 \braket{w_k}{z_l}
 = \mu_l^{-1/2}\bra{e_k}\rho^{1/2}\sigma^{1/2}\ket{z_l}
@@ -170,17 +171,17 @@ Extend $\{\ket{e_1},\dots,\ket{e_L}\}$ to an orthonormal basis $\{\ket{e_1},\dot
 \end{cases}
 \end{equation}
 
-Define $s_k := \lambda_k / r_k \ge 0$ for $1 \le k \le r_1$, so $\sum_{k=1}^{r_1} r_k s_k = \sum_{k=1}^{r_1}\lambda_k = c$. Partition $\{1,\dots,r_1\} = I_+ \sqcup I_0 \sqcup I_-$ into
+Define $s_k := \lambda_k / \nu_k \ge 0$ for $1 \le k \le r_1$, so $\sum_{k=1}^{r_1} \nu_k s_k = \sum_{k=1}^{r_1}\lambda_k = c$. Partition $\{1,\dots,r_1\} = I_+ \sqcup I_0 \sqcup I_-$ into
 \[
 I_+ = \{k : s_k > c\}, \qquad I_0 = \{k : s_k = c\}, \qquad I_- = \{k : s_k < c\}.
 \]
-Note that every $a \in I_+$ has $s_a > c > 0$, hence $\lambda_a > 0$ and $a \le L$. Since $\sum_{k=1}^{r_1} r_k (s_k - c) = 0$, the sets $I_+$ and $I_-$ are either both empty or both nonempty, and
+Note that every $a \in I_+$ has $s_a > c > 0$, hence $\lambda_a > 0$ and $a \le L$. Since $\sum_{k=1}^{r_1} \nu_k (s_k - c) = 0$, the sets $I_+$ and $I_-$ are either both empty or both nonempty, and
 \begin{equation}\label{eq:balance}
-\sum_{a \in I_+} r_a(s_a - c) = \sum_{b \in I_-} r_b(c - s_b) \ge 0.
+\sum_{a \in I_+} \nu_a(s_a - c) = \sum_{b \in I_-} \nu_b(c - s_b) \ge 0.
 \end{equation}
 
 \emph{Step 1: Northwest-corner bipartite forest transport.}
-If $I_+ = \emptyset$, then $I_- = \emptyset$ and $I_0 = \{1,\dots,r_1\}$; we set $E = \emptyset$ and $\eta_l = 1$ for all $1 \le l \le r_2$. If $I_+ \neq \emptyset$, treat $u_a := r_a(s_a - c) > 0$ ($a \in I_+$) as supplies and $v_b := r_b(c - s_b) > 0$ ($b \in I_-$) as demands of equal total mass~\eqref{eq:balance}. Run the standard northwest-corner greedy allocation: order $I_+$ and $I_-$ arbitrarily, maintain current indices $(a,b)$, assign flow $m_{ab} = \min(u_a, v_b) > 0$ to edge $(a,b)$, subtract $m_{ab}$ from both $u_a$ and $v_b$, and advance whichever index reaches zero (or both on a tie). At each step at least one vertex is exhausted and permanently removed, so no cycle can ever be formed and the resulting support graph $G = (I_+ \cup I_-, E)$ is an acyclic bipartite forest with at most $\lvert I_+\rvert + \lvert I_-\rvert - 1$ edges.
+If $I_+ = \emptyset$, then $I_- = \emptyset$ and $I_0 = \{1,\dots,r_1\}$; we set $E = \emptyset$ and $\eta_l = 1$ for all $1 \le l \le r_2$. If $I_+ \neq \emptyset$, treat $u_a := \nu_a(s_a - c) > 0$ ($a \in I_+$) as supplies and $v_b := \nu_b(c - s_b) > 0$ ($b \in I_-$) as demands of equal total mass~\eqref{eq:balance}. Run the standard northwest-corner greedy allocation: order $I_+$ and $I_-$ arbitrarily, maintain current indices $(a,b)$, assign flow $m_{ab} = \min(u_a, v_b) > 0$ to edge $(a,b)$, subtract $m_{ab}$ from both $u_a$ and $v_b$, and advance whichever index reaches zero (or both on a tie). At each step at least one vertex is exhausted and permanently removed, so no cycle can ever be formed and the resulting support graph $G = (I_+ \cup I_-, E)$ is an acyclic bipartite forest with at most $\lvert I_+\rvert + \lvert I_-\rvert - 1$ edges.
 
 For each $(a,b) \in E$, define the convex weight $t_{ab} := \frac{c - s_b}{s_a - s_b} \in (0,1)$ and pair weight
 \[
@@ -188,11 +189,11 @@ w_{ab} := m_{ab}\frac{s_a - s_b}{(s_a - c)(c - s_b)} > 0.
 \]
 Directly by algebra, $t_{ab} s_a + (1 - t_{ab}) s_b = c$, $w_{ab} t_{ab} = \frac{m_{ab}}{s_a - c}$, and $w_{ab}(1 - t_{ab}) = \frac{m_{ab}}{c - s_b}$. Summing over incident edges recovers the exact marginals
 \begin{equation}\label{eq:marginals}
-\sum_{b:(a,b)\in E} w_{ab} t_{ab} = r_a \quad (\forall a \in I_+),
+\sum_{b:(a,b)\in E} w_{ab} t_{ab} = \nu_a \quad (\forall a \in I_+),
 \qquad
-\sum_{a:(a,b)\in E} w_{ab}(1 - t_{ab}) = r_b \quad (\forall b \in I_-),
+\sum_{a:(a,b)\in E} w_{ab}(1 - t_{ab}) = \nu_b \quad (\forall b \in I_-),
 \end{equation}
-and therefore $\sum_{k \in I_0} r_k + \sum_{(a,b) \in E} w_{ab} = \sum_{k=1}^{r_1} r_k = 1$.
+and therefore $\sum_{k \in I_0} \nu_k + \sum_{(a,b) \in E} w_{ab} = \sum_{k=1}^{r_1} \nu_k = 1$.
 
 \emph{Step 2: Edge phase orthogonalization and forest phase lifting.}
 For each edge $(a,b) \in E$, pick a unit complex number $e^{i\theta_{ab}} \in S^1$ such that $\RePart(e^{i\theta_{ab}}\braket{w_a}{w_b}) = 0$ (explicitly, $e^{i\theta_{ab}} = 1$ if $\braket{w_a}{w_b} = 0$, and $e^{i\theta_{ab}} = i\,\overline{\braket{w_a}{w_b}}/\lvert\braket{w_a}{w_b}\rvert$ otherwise). Because $G = (I_+ \cup I_-, E)$ is a forest (zero cycles), breadth-first traversal of each connected component from an arbitrary root (with $\eta_{\mathrm{root}} = 1$) uniquely assigns a phase $\eta_u \in S^1$ to every $u \in I_+ \cup I_-$ such that
@@ -207,16 +208,16 @@ For any index $l \in \{1,\dots,r_2\} \setminus (I_+ \cup I_-)$, set $\eta_l = 1$
 \emph{Step 3: Explicit pure-state ensembles and unbiasedness verification.}
 Define the pure-state ensemble for $\rho$ by:
 \begin{itemize}[leftmargin=1.8em]
-\item for each $k \in I_0$: $\ket{\psi_k} := r_k^{-1/2}\ket{w_k}$ with probability $p_k := r_k$;
+\item for each $k \in I_0$: $\ket{\psi_k} := \nu_k^{-1/2}\ket{w_k}$ with probability $p_k := \nu_k$;
 \item for each $(a,b) \in E$ and $\alpha \in \{+1,-1\}$:
 \begin{equation}\label{eq:psi-def}
-\ket{\psi_{a,b,\alpha}} := \sqrt{\frac{t_{ab}}{r_a}}\,\ket{w_a} + \alpha e^{i\theta_{ab}}\sqrt{\frac{1 - t_{ab}}{r_b}}\,\ket{w_b},
+\ket{\psi_{a,b,\alpha}} := \sqrt{\frac{t_{ab}}{\nu_a}}\,\ket{w_a} + \alpha e^{i\theta_{ab}}\sqrt{\frac{1 - t_{ab}}{\nu_b}}\,\ket{w_b},
 \qquad p_{a,b,\alpha} := \frac{w_{ab}}{2}.
 \end{equation}
 \end{itemize}
 Because $\RePart(e^{i\theta_{ab}}\braket{w_a}{w_b}) = 0$, each vector~\eqref{eq:psi-def} has unit norm:
 \[
-\|\ket{\psi_{a,b,\alpha}}\|^2 = \frac{t_{ab}}{r_a}r_a + \frac{1 - t_{ab}}{r_b}r_b + 2\alpha\sqrt{\frac{t_{ab}(1 - t_{ab})}{r_a r_b}}\RePart\bigl(e^{i\theta_{ab}}\braket{w_a}{w_b}\bigr) = 1.
+\|\ket{\psi_{a,b,\alpha}}\|^2 = \frac{t_{ab}}{\nu_a}\nu_a + \frac{1 - t_{ab}}{\nu_b}\nu_b + 2\alpha\sqrt{\frac{t_{ab}(1 - t_{ab})}{\nu_a \nu_b}}\RePart\bigl(e^{i\theta_{ab}}\braket{w_a}{w_b}\bigr) = 1.
 \]
 Summing $\alpha = \pm 1$ cancels cross terms, and~\eqref{eq:marginals} gives
 \[
@@ -244,9 +245,9 @@ H_{jk}\eta_k\sqrt{\mu_k}\cdot\sqrt{\lambda_k / \mu_k} = H_{jk}\eta_k\sqrt{\lambd
 0 & \text{if } k > L.
 \end{cases}
 \]
-For $k \in I_0$, $\lvert\braket{\psi_k}{\phi_j}\rvert^2 = \lambda_k / r_k = s_k = c$. For $(a,b) \in E$ and $\alpha \in \{\pm 1\}$: recall $a \le L$; if $b > L$, then $\lambda_b = s_b = 0$ and $\braket{w_b}{\phi_j} = 0$, so
+For $k \in I_0$, $\lvert\braket{\psi_k}{\phi_j}\rvert^2 = \lambda_k / \nu_k = s_k = c$. For $(a,b) \in E$ and $\alpha \in \{\pm 1\}$: recall $a \le L$; if $b > L$, then $\lambda_b = s_b = 0$ and $\braket{w_b}{\phi_j} = 0$, so
 \[
-\lvert\braket{\psi_{a,b,\alpha}}{\phi_j}\rvert^2 = \frac{t_{ab}}{r_a}\lambda_a = t_{ab}s_a + (1 - t_{ab})\cdot 0 = c.
+\lvert\braket{\psi_{a,b,\alpha}}{\phi_j}\rvert^2 = \frac{t_{ab}}{\nu_a}\lambda_a = t_{ab}s_a + (1 - t_{ab})\cdot 0 = c.
 \]
 If $b \le L$, then factoring out $\eta_a \in S^1$ and applying~\eqref{eq:phase-lift} yields
 \begin{align*}
@@ -266,7 +267,7 @@ We first record two elementary rigidity lemmas for minimal decompositions of nor
 Let $P = \frac{1}{r}\Pi$ be a rank-$r$ normalized orthogonal projector. If $P = \sum_{i=1}^r p_i \proj{\psi_i}$ with $p_i > 0$ and $\|\ket{\psi_i}\| = 1$, then $p_i = \frac{1}{r}$ for all $i$ and $\{\ket{\psi_1},\dots,\ket{\psi_r}\}$ is an orthonormal basis of $\supp(P)$.
 \end{lemma}
 \begin{proof}
-Identify $\supp(P) \cong \mathbb{C}^r$ and form the $r \times r$ matrix $V = [\sqrt{p_1}\ket{\psi_1}, \dots, \sqrt{p_r}\ket{\psi_r}]$. The decomposition reads $V V^* = \frac{1}{r} I_r$, so $\sqrt{r} V$ is unitary. Hence its columns $\sqrt{r p_i}\ket{\psi_i}$ form an orthonormal basis of $\mathbb{C}^r$. Taking norms gives $r p_i \|\ket{\psi_i}\|^2 = r p_i = 1$, so $p_i = \frac{1}{r}$ and $\braket{\psi_i}{\psi_{i'}} = \delta_{i i'}$.
+Identify $\supp(P) \cong \mathbb{C}^r$ and form the $r \times r$ matrix $V = [\sqrt{p_1}\ket{\psi_1}, \dots, \sqrt{p_r}\ket{\psi_r}]$. By the Schr\"odinger-HJW ensemble classification~\cite{Schrodinger1936,HJW1993} (directly, the decomposition reads $V V^* = \frac{1}{r} I_r$), $\sqrt{r} V$ is unitary. Hence its columns $\sqrt{r p_i}\ket{\psi_i}$ form an orthonormal basis of $\mathbb{C}^r$. Taking norms gives $r p_i \|\ket{\psi_i}\|^2 = r p_i = 1$, so $p_i = \frac{1}{r}$ and $\braket{\psi_i}{\psi_{i'}} = \delta_{i i'}$.
 \end{proof}
 
 \begin{lemma}[Mercedes-Benz Trine Uniqueness]\label{lem:trine}
@@ -313,30 +314,30 @@ If $\lvert J_+\rvert = 1$, then $q_j \beta_j = 0$ contradicts $\|\beta_j\|^2 = 1
 \end{equation}
 \end{enumerate}
 
-Now $r = 2k + 1$ is odd, so $k_+ + k_- = r - 2 = 2k - 1$ is odd. Therefore one of $k_+, k_-$ is at most $k - 1 = \frac{r - 3}{2}$ while the other is at least $k = \frac{r - 1}{2}$. Without loss of generality assume $k_+ \le \frac{r - 3}{2}$ (so $k_- \ge \frac{r - 1}{2}$). By Ky Fan's extremal trace principle, ordering the eigenvalues of $D$ as $\lambda_{(1)}^\downarrow \ge \dots \ge \lambda_{(r-2)}^\downarrow$,
+Now $r = 2k + 1$ is odd, so $k_+ + k_- = r - 2 = 2k - 1$ is odd. Therefore one of $k_+, k_-$ is at most $k - 1 = \frac{r - 3}{2}$ while the other is at least $k = \frac{r - 1}{2}$. Without loss of generality assume $k_+ \le \frac{r - 3}{2}$ (so $k_- \ge \frac{r - 1}{2}$). Because $\lambda_{\min} I_{r-2} \preceq D \preceq \lambda_{\max} I_{r-2}$ and $\Pi_\pm$ are orthogonal projectors of ranks $k_\pm$,
 \begin{align*}
-\Tr(D\Pi_+) &\le \sum_{t=1}^{k_+} \lambda_{(t)}^\downarrow \le \frac{r - 3}{2}\lambda_{\max}, \\
-\Tr(D\Pi_-) &= \Tr(D) - \Tr(D\Pi_+) \ge \sum_{t=k_+ + 1}^{r-2} \lambda_{(t)}^\downarrow \ge \frac{r - 1}{2}\lambda_{\min}.
+\Tr(D\Pi_+) &\le \lambda_{\max}\Tr(\Pi_+) = k_+\lambda_{\max} \le \frac{r - 3}{2}\lambda_{\max}, \\
+\Tr(D\Pi_-) &\ge \lambda_{\min}\Tr(\Pi_-) = k_-\lambda_{\min} \ge \frac{r - 1}{2}\lambda_{\min}.
 \end{align*}
 Under the hypothesis $(r - 3)\lambda_{\max} < (r - 1)\lambda_{\min}$ (which holds automatically for $D = \frac{1-s}{r-2}I_{r-2}$ because $(r - 3) < (r - 1)$, and holds vacuously for $r = 3$ since $0 < 2\lambda_1$), we obtain $\Tr(D\Pi_+) < \Tr(D\Pi_-)$, contradicting $\Tr(D\Pi_+) = \Tr(D\Pi_-) = \frac{1}{2}\Tr(D)$ in~\eqref{eq:trace-half}. This proves (a) and (b).
 
-To prove (c), let $r = 2k \ge 4$ be even and set $\omega_k := e^{2\pi i/k}$. Take the orthonormal trine decomposition of $P_1$ with $p_i = \frac{1}{3}$ ($i = 0,1,2$):
+To prove (c), let $r = 2k \ge 4$ be even and set $\omega_k := e^{2\pi i/k}$. Take the orthonormal trine decomposition of $P_1$ with $p_l = \frac{1}{3}$ ($l = 0,1,2$):
 \[
-\ket{\psi_i} := \frac{1}{\sqrt{3}}\ket{0} + \sqrt{\frac{2}{3}}\left(\cos\frac{2\pi i}{3}\,\ket{1} + \sin\frac{2\pi i}{3}\,\ket{2}\right).
+\ket{\psi_l} := \frac{1}{\sqrt{3}}\ket{0} + \sqrt{\frac{2}{3}}\left(\cos\frac{2\pi l}{3}\,\ket{1} + \sin\frac{2\pi l}{3}\,\ket{2}\right).
 \]
 Split $W' = \spanop\{\ket{3},\dots,\ket{2k}\} = V_+ \oplus V_-$ with $V_+ = \spanop\{\ket{3},\dots,\ket{k+1}\}$ and $V_- = \spanop\{\ket{k+2},\dots,\ket{2k}\}$ (each of dimension $k - 1$), and define $2k$ vectors with uniform weights $q_j = \frac{1}{2k}$ ($j = 0,\dots,k-1$):
 \begin{align*}
 \ket{\phi_j^+} &:= \frac{1}{\sqrt{k}}\ket{+i}_W + \frac{1}{\sqrt{k}}\sum_{t=1}^{k-1} \omega_k^{j t}\ket{2 + t}, \\
 \ket{\phi_j^-} &:= \frac{1}{\sqrt{k}}\ket{-i}_W + \frac{1}{\sqrt{k}}\sum_{t=1}^{k-1} \omega_k^{j t}\ket{k + 1 + t},
 \end{align*}
-where $\ket{\pm i}_W = \frac{1}{\sqrt{2}}(\ket{1} \pm i\ket{2})$. Because $\{\ket{\phi_j^+}\}_{j=0}^{k-1}$ and $\{\ket{\phi_j^-}\}_{j=0}^{k-1}$ are the order-$k$ discrete Fourier transforms of the orthonormal bases $\{\ket{+i}_W, \ket{3},\dots,\ket{k+1}\}$ and $\{\ket{-i}_W, \ket{k+2},\dots,\ket{2k}\}$ of two orthogonal $k$-dimensional subspaces, their union is an orthonormal basis of $\supp(P_2^{(2k)})$ reconstructing $P_2^{(2k)}$. For every $i \in \{0,1,2\}$, $j \in \{0,\dots,k-1\}$, and sign $\pm$,
+where $\ket{\pm i}_W = \frac{1}{\sqrt{2}}(\ket{1} \pm i\ket{2})$. Because $\{\ket{\phi_j^+}\}_{j=0}^{k-1}$ and $\{\ket{\phi_j^-}\}_{j=0}^{k-1}$ are the order-$k$ discrete Fourier transforms of the orthonormal bases $\{\ket{+i}_W, \ket{3},\dots,\ket{k+1}\}$ and $\{\ket{-i}_W, \ket{k+2},\dots,\ket{2k}\}$ of two orthogonal $k$-dimensional subspaces, their union is an orthonormal basis of $\supp(P_2^{(2k)})$ reconstructing $P_2^{(2k)}$. For every $l \in \{0,1,2\}$, $j \in \{0,\dots,k-1\}$, and sign $\pm$,
 \[
-\lvert\braket{\psi_i}{\phi_j^\pm}\rvert^2
-= \frac{2}{3k}\left\lvert \frac{\cos(2\pi i/3) \pm i\sin(2\pi i/3)}{\sqrt{2}} \right\rvert^2
+\lvert\braket{\psi_l}{\phi_j^\pm}\rvert^2
+= \frac{2}{3k}\left\lvert \frac{\cos(2\pi l/3) \pm i\sin(2\pi l/3)}{\sqrt{2}} \right\rvert^2
 = \frac{1}{3k} = \frac{2}{3(2k)} = \Tr\bigl(P_1 P_2^{(2k)}\bigr).
 \]
 
-For (d), Theorem~\ref{thm:main-unified} applies to every $(P_1, P_2^{(r)})$, and for $r = 3$ the explicit $4$-state ensemble $\ket{\phi_{\pm,\alpha}} = \sqrt{\frac{2}{3}}\ket{\pm i}_W + \frac{\alpha}{\sqrt{3}}\ket{3}$ ($\alpha \in \{\pm 1\}$, $q_{\pm,\alpha} = \frac{1}{4}$) reconstructs $P_2^{(3)}$ and satisfies $\lvert\braket{\psi_i}{\phi_{\pm,\alpha}}\rvert^2 = \frac{2}{3}\cdot\frac{2}{3}\cdot\frac{1}{2} = \frac{2}{9}$ for all $i,\pm,\alpha$.
+For (d), Theorem~\ref{thm:main-unified} applies to every $(P_1, P_2^{(r)})$, and for $r = 3$ the explicit $4$-state ensemble $\ket{\phi_{\pm,\alpha}} = \sqrt{\frac{2}{3}}\ket{\pm i}_W + \frac{\alpha}{\sqrt{3}}\ket{3}$ ($\alpha \in \{\pm 1\}$, $q_{\pm,\alpha} = \frac{1}{4}$) reconstructs $P_2^{(3)}$ and satisfies $\lvert\braket{\psi_l}{\phi_{\pm,\alpha}}\rvert^2 = \frac{2}{3}\cdot\frac{2}{3}\cdot\frac{1}{2} = \frac{2}{9}$ for all $l,\pm,\alpha$.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:critical-angle}: Exact Critical Angle \texorpdfstring{$\theta^* = \pi/3$}{theta* = pi/3}}
@@ -406,7 +407,7 @@ and therefore $\cos^2\theta \ge \frac{1}{4}$, i.e., $\theta \in [0, \pi/3]$.
 \begin{proof}[Proof of Theorem~\ref{thm:quant-gap}]
 Let $P_1 = \sum_{i=1}^3 p_i \proj{\psi_i}$ and $P_2^{(3)} = \sum_{j=1}^3 q_j \proj{\phi_j}$ be arbitrary minimal $(3,3)$ pure-state decompositions. By Lemma~\ref{lem:proj-rigid}, $p_i = q_j = \frac{1}{3}$, and $\{\ket{\psi_i}\}_{i=1}^3$, $\{\ket{\phi_j}\}_{j=1}^3$ are orthonormal bases of $\spanop\{\ket{0},\ket{1},\ket{2}\}$ and $\spanop\{\ket{1},\ket{2},\ket{3}\}$, respectively. Let $u_i \in W = \spanop\{\ket{1},\ket{2}\} \cong \mathbb{C}^2$ be the $W$-projection of $\ket{\psi_i}$, and $v_j \in W$ be the $W$-projection of $\ket{\phi_j}$. Then $\sum_{i=1}^3 u_i u_i^* = I_2$, $\sum_{j=1}^3 v_j v_j^* = I_2$, $r_i := \|u_i\|^2 \in [0,1]$, $s_j := \|v_j\|^2 \in [0,1]$, and $\sum_{i=1}^3 r_i = \sum_{j=1}^3 s_j = 2$. Moreover, $\braket{\psi_i}{\phi_j} = \braket{u_i}{v_j}$.
 
-Write each $2 \times 2$ rank-1 positive semidefinite matrix in the Pauli basis as
+Write each $2 \times 2$ positive semidefinite matrix of rank at most $1$ in the Pauli basis as
 \[
 u_i u_i^* = \frac{1}{2}\bigl(r_i I_2 + \vec{x}_i \cdot \vec{\sigma}\bigr), \qquad
 v_j v_j^* = \frac{1}{2}\bigl(s_j I_2 + \vec{y}_j \cdot \vec{\sigma}\bigr),
@@ -427,7 +428,7 @@ Since $r_i \in [0,1]$ and $\sum_{i=1}^3 r_i = 2$, the variables $u := 1 - r_1$, 
 \[
 T = \Tr(X) = (v + w)^2 + (u + w)^2 + (u + v)^2 = 2 - 2p.
 \]
-Since $\sum_{i=1}^3 \vec{x}_i = \vec{0}$, the three vectors $\vec{x}_1, \vec{x}_2, \vec{x}_3$ form a triangle of side lengths $r_1, r_2, r_3$ and semiperimeter $1$ lying in a two-dimensional plane $P_X \subset \mathbb{R}^3$. By Heron's formula, the squared triangle area is $\operatorname{Area}^2 = 1\cdot(1 - r_1)(1 - r_2)(1 - r_3) = uvw = q$, so the $2 \times 2$ determinant of $X$ restricted to $P_X$ is
+Since $\sum_{i=1}^3 \vec{x}_i = \vec{0}$, the three vectors $\vec{x}_1, \vec{x}_2, \vec{x}_3$ form a triangle of side lengths $r_1, r_2, r_3$ and semiperimeter $1$ lying in a two-dimensional plane $P_X \subset \mathbb{R}^3$ (chosen arbitrarily containing $\vec{x}_1, \vec{x}_2, \vec{x}_3$ if they are collinear). By Heron's formula, the squared triangle area is $\operatorname{Area}^2 = 1\cdot(1 - r_1)(1 - r_2)(1 - r_3) = uvw = q$, so the $2 \times 2$ determinant of $X$ restricted to $P_X$ is
 \[
 \det\nolimits_2(X) = \|\vec{x}_1 \times \vec{x}_2\|^2 + \|\vec{x}_2 \times \vec{x}_3\|^2 + \|\vec{x}_3 \times \vec{x}_1\|^2 = 3(2\operatorname{Area})^2 = 12q,
 \]
@@ -457,7 +458,7 @@ so $T - \vec{a}^T X^{-1}\vec{a} = \frac{4}{3}$, which means $\vec{a}^T X^{-1}\ve
 = c_1 c_2 + 2 z_1^T K z_2 + \|K\|_F^2
 = \bigl\|K + z_1 z_2^T\bigr\|_F^2.
 \]
-Let $\lambda_1 \ge \lambda_2 > 0$ and $\mu_1 \ge \mu_2 > 0$ be the positive eigenvalues of $X$ and $Y$. Because $P_X$ and $P_Y$ are two-dimensional subspaces of $\mathbb{R}^3$, their intersection $P_X \cap P_Y$ contains a unit vector $\hat{n}$. Since $X \succeq \lambda_2 \Pi_{P_X}$ and $Y \succeq \mu_2 \Pi_{P_Y}$, we have $X^{1/2} Y X^{1/2} \succeq \lambda_2 \mu_2 \Pi_{P_X}\Pi_{P_Y}\Pi_{P_X}$, whose action on $\hat{n}$ is $\lambda_2 \mu_2 \hat{n}$. Hence $\|K\|_{\mathrm{op}} \ge \sqrt{\lambda_2 \mu_2}$. By the reverse triangle inequality for the operator norm (and $\|M\|_F \ge \|M\|_{\mathrm{op}}$),
+Let $\lambda_1 \ge \lambda_2 > 0$ and $\mu_1 \ge \mu_2 > 0$ be the positive eigenvalues of $X$ and $Y$. Because $P_X$ and $P_Y$ are two-dimensional subspaces of $\mathbb{R}^3$, their intersection $P_X \cap P_Y$ contains a unit vector $\hat{n}$. Because $Y$ is strictly positive definite on $P_Y$, the vector $h := (Y|_{P_Y})^{-1/2}\hat{n} \in P_Y$ is well defined and satisfies $K h = X^{1/2} Y^{1/2} h = X^{1/2}\hat{n}$, $\|K h\|^2 = \hat{n}^T X \hat{n} \ge \lambda_2$, and $\|h\|^2 = \hat{n}^T (Y|_{P_Y})^{-1}\hat{n} \le \mu_2^{-1}$. Therefore $\|K\|_{\mathrm{op}} \ge \|K h\|/\|h\| \ge \sqrt{\lambda_2 \mu_2}$. By the reverse triangle inequality for the operator norm (and $\|M\|_F \ge \|M\|_{\mathrm{op}}$),
 \begin{equation}\label{eq:frob-lb}
 \Tr\bigl(\tilde{\mathcal{A}}\tilde{\mathcal{B}}\bigr)
 = \bigl\|K + z_1 z_2^T\bigr\|_F^2
@@ -466,15 +467,15 @@ Let $\lambda_1 \ge \lambda_2 > 0$ and $\mu_1 \ge \mu_2 > 0$ be the positive eige
 \end{equation}
 
 \emph{Step 3: Exact boundary eigenvalue lower bound.}
-Write $p = \frac{1 - x^2}{3}$ with $x \in [0, \frac{1}{2})$, so $c_1 = \frac{2}{3}x^2$ (and similarly $p' = \frac{1 - y^2}{3}$, $c_2 = \frac{2}{3}y^2$, $y \in [0, \frac{1}{2})$). The cubic $g(t) = (t - u)(t - v)(t - w) = t^3 - t^2 + p t - q$ has three real roots, so at its local minimum $t_+ = \frac{1 + x}{3}$ (where $g'(t) = 3(t - \frac{1}{3})^2 - \frac{x^2}{3} = 0$) we must have $g(t_+) \le 0$, giving
+Write $p = \frac{1 - x^2}{3}$ with $x \in [0, \frac{1}{2})$, so $c_1 = \frac{2}{3}x^2$ (and similarly $p' = \frac{1 - y^2}{3}$, $c_2 = \frac{2}{3}y^2$, $y \in [0, \frac{1}{2})$). If $x = 0$, then $p = \frac{1}{3}$ and $(u - v)^2 + (v - w)^2 + (w - u)^2 = 2(1 - 3p) = 0$, so $u = v = w = \frac{1}{3}$, $q = \frac{1}{27}$, and $\lambda_2 = \frac{2}{3} = \frac{2}{3}(1 - 2\cdot 0)$. For $x \in (0, \frac{1}{2})$, the cubic $g(t) = (t - u)(t - v)(t - w) = t^3 - t^2 + p t - q$ has three real roots, $g'(t) = 3(t - \frac{1}{3})^2 - \frac{x^2}{3}$, and $g''(t_+) = 2x > 0$ at $t_+ = \frac{1 + x}{3}$, so $t_+$ is a strict local minimum of $g$ and therefore $g(t_+) \le 0$. This gives
 \[
-q \ge t_+^3 - t_+^2 + p t_+ = \frac{(1 + x)^2(1 - 2x)}{27}.
+q \ge t_+^3 - t_+^2 + p t_+ = \frac{(1 + x)^2(1 - 2x)}{27},
 \]
-Because $\lambda_2 = (1 - p) - \sqrt{(1 - p)^2 - 12q}$ is strictly increasing in $q$, substituting this lower bound yields the perfect-square discriminant
+which also holds with equality at $x = 0$. Because $\lambda_2 = (1 - p) - \sqrt{(1 - p)^2 - 12q}$ is strictly increasing in $q$, substituting this lower bound for all $x \in [0, \frac{1}{2})$ yields the perfect-square discriminant
 \[
 (1 - p)^2 - 12q \le \left(\frac{2 + x^2}{3}\right)^2 - \frac{4(1 + x)^2(1 - 2x)}{9} = \left(\frac{x(x + 4)}{3}\right)^2,
 \]
-and therefore $\lambda_2 \ge \frac{2 + x^2}{3} - \frac{x^2 + 4x}{3} = \frac{2}{3}(1 - 2x)$ (and symmetrically $\mu_2 \ge \frac{2}{3}(1 - 2y)$). Substituting into~\eqref{eq:trAB-split} and~\eqref{eq:frob-lb} gives
+and therefore $\lambda_2 \ge \frac{2 + x^2}{3} - \frac{x^2 + 4x}{3} = \frac{2}{3}(1 - 2x)$ for all $x \in [0, \frac{1}{2})$ (and identically $\mu_2 \ge \frac{2}{3}(1 - 2y)$ for all $y \in [0, \frac{1}{2})$). Substituting into~\eqref{eq:trAB-split} and~\eqref{eq:frob-lb} gives
 \begin{equation}\label{eq:Fxy}
 \Tr(\mathcal{A}\mathcal{B}) \ge F(x,y) := \frac{16}{9} + \frac{8}{9}(x^2 + y^2) + \frac{4}{9}\Bigl(\sqrt{(1 - 2x)(1 - 2y)} - xy\Bigr)_+^2.
 \end{equation}
@@ -512,31 +513,31 @@ For $f(t) = \sqrt{1 - t}$ on $[0,1)$, $f''(t) = -\frac{1}{4(1 - t)^{3/2}} \le -\
 \[
 \Delta_{(3,3)} = \frac{1}{9}\sum_{i,j=1}^3 \sqrt{1 - t_{ij}} \le \sqrt{1 - \frac{2}{9}} - \frac{1}{8}\Var_{(3,3)} \le \frac{\sqrt{7}}{3} - \frac{1}{108}\left(\frac{4}{3} - 2^{1/3}\right),
 \]
-establishing~\eqref{eq:delta-gap}. Finally, taking the trine orthonormal basis $\{\ket{\psi_i}\}$ for $P_1$ and the orthonormal basis $\ket{\phi_1} = \ket{+i}_W$, $\ket{\phi_{2,3}} = \frac{1}{\sqrt{2}}(\ket{-i}_W \pm \ket{3})$ for $P_2^{(3)}$ gives overlaps $(\frac{1}{3}, \frac{1}{6}, \frac{1}{6})$ for each $i = 0,1,2$, achieving $\Var = \frac{1}{3}(\frac{1}{3} - \frac{2}{9})^2 + \frac{2}{3}(\frac{1}{6} - \frac{2}{9})^2 = \frac{1}{162}$ and $\Delta = \frac{1}{3}\sqrt{\frac{2}{3}} + \frac{2}{3}\sqrt{\frac{5}{6}} = \frac{\sqrt{6} + \sqrt{30}}{9}$.
+establishing~\eqref{eq:delta-gap}. Finally, taking the trine orthonormal basis $\{\ket{\psi_l}\}_{l=1}^3$ for $P_1$ and the orthonormal basis $\ket{\phi_1} = \ket{+i}_W$, $\ket{\phi_{2,3}} = \frac{1}{\sqrt{2}}(\ket{-i}_W \pm \ket{3})$ for $P_2^{(3)}$ gives overlaps $(\frac{1}{3}, \frac{1}{6}, \frac{1}{6})$ for each $l = 1,2,3$, achieving $\Var = \frac{1}{3}(\frac{1}{3} - \frac{2}{9})^2 + \frac{2}{3}(\frac{1}{6} - \frac{2}{9})^2 = \frac{1}{162}$ and $\Delta = \frac{1}{3}\sqrt{\frac{2}{3}} + \frac{2}{3}\sqrt{\frac{5}{6}} = \frac{\sqrt{6} + \sqrt{30}}{9}$.
 \end{proof}
 
 \section{Formal and Computational Verification Scope}
 
 To provide independent machine-checked assurance alongside the hand-auditable analytic proofs, the companion repository implements four complementary verification layers whose exact scopes are summarized in Table~\ref{tab:verification}:
 \begin{enumerate}[label=(\arabic*), leftmargin=2.2em]
-\item \textbf{Zero-float exact arithmetic (\texttt{verify/verify\_zero\_float.py}):} Audited by AST inspection to contain zero floating-point literals, zero floating-point calls, and zero floating-point library imports (\texttt{AST\_AUDIT=(0,0,0)}). Using \texttt{fractions.Fraction} and exact symbolic algebra (\texttt{SymPy}), it verifies Theorem~\ref{thm:main-unified} on rational commuting families ($d = 3,4,5$) and a non-commuting projector-arbitrary witness ($d = 3$), Theorem~\ref{thm:parity} even-rank minimal witnesses ($r = 4,6$) and $(3,4)$ witness for $r = 3$, Theorem~\ref{thm:critical-angle} symbolic trine family on $[0,\pi/3]$ and the $\mathbb{Z}_3 \times \mathbb{Z}_3$ bijection, and every polynomial identity, rational cube-root bracket ($62996/50000 < 2^{1/3} < 62997/50000$), and achieved witness in Theorem~\ref{thm:quant-gap}.
-\item \textbf{50-digit high-precision check (\texttt{verify/hp\_check.py}):} Evaluates all closed-form numerical constants, the Theorem~\ref{thm:critical-angle} family, the Theorem~\ref{thm:parity} even-rank DFT family ($k = 2,3,4,5$), and the Taylor strong-concavity inequality at 60 decimal digits in \texttt{mpmath}, asserting agreement to 50 digits (\texttt{HP\_ALL\_PASS}).
-\item \textbf{Adversarial test suite (\texttt{tests/test\_unbiased\_decompositions.py}):} Runs 15 \texttt{pytest -W error} tests covering random commuting states ($d = 2,3,4,5,7,10$), random genuinely non-commuting projector-arbitrary pairs ($d = 3,4,5,6,8$), zero-overlap boundary states, adversarial negative controls (verifying rejection of non-commuting non-projector pairs and angles $\theta > \pi/3$), and a 5000-trial random $U(3) \times U(3)$ check of~\eqref{eq:var-lb} and~\eqref{eq:delta-gap}.
-\item \textbf{Pure-Init Lean 4.36.0 (\texttt{lean/PuseyRudolph/Basic.lean}):} Formally proves 14 core algebraic theorems over \texttt{Int} and \texttt{Fin} (cleared denominators) with \texttt{-DwarningAsError=true}, zero Mathlib dependencies, zero \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}, and audited standard axioms strictly contained in $\{\texttt{propext}, \texttt{Quot.sound}\}$ (no \texttt{Classical.choice}). Analytic steps over $\mathbb{R}$ and $\mathbb{C}$ (spectral theorem, Ky Fan principle, Taylor's theorem, and real-root cubic calculus) are proved directly in the paper and verified computationally in Layers (1) through (3).
+\item \textbf{Zero-float exact arithmetic (\texttt{verify/verify\_zero\_float.py}):} Syntactically audited by AST inspection to contain zero floating-point literals, zero \texttt{float}/\texttt{evalf}/\texttt{n} calls, and zero floating-point library imports (\texttt{AST\_AUDIT=(0,0,0)}). Using \texttt{fractions.Fraction} and exact symbolic algebra (\texttt{SymPy}), it verifies Theorem~\ref{thm:main-unified} on rational commuting families ($d = 3,4,5$) and a non-commuting projector-arbitrary witness ($d = 3$), Theorem~\ref{thm:parity} even-rank minimal witnesses ($r = 4,6$) and $(3,4)$ witness for $r = 3$, Theorem~\ref{thm:critical-angle} symbolic trine family on $[0,\pi/3]$ and the $\mathbb{Z}_3 \times \mathbb{Z}_3$ bijection, and Theorem~\ref{thm:quant-gap} symbolic triangle frame-matrix determinants ($\det_2(X)=12q$, $\det_3(\mathcal{A})=16q$, adjugate Schur complement $T - \vec{a}^T X^{-1}\vec{a} = 4/3$), boundary discriminant, $4t$-cancellation, quartic minimization, rational cube-root bracket ($62996/50000 < 2^{1/3} < 62997/50000$, yielding $\frac{11009}{2025000}$), and achieved $(3,3)$ witness.
+\item \textbf{50-digit high-precision check (\texttt{verify/hp\_check.py}):} Evaluates all 10 closed-form numerical constants in Table~\ref{tab:constants} at 60-digit working precision in \texttt{mpmath}, asserting 50-digit algebraic self-consistency checks and exact rounding to all 10 reported 12-decimal-place values, alongside 50-digit checks of the Theorem~\ref{thm:critical-angle} family, the Theorem~\ref{thm:parity} even-rank DFT family ($k = 2,3,4,5$), and the Taylor strong-concavity inequality at 101 grid points for $c = 2/9$ (\texttt{HP\_ALL\_PASS}).
+\item \textbf{Adversarial test suite (\texttt{tests/test\_unbiased\_decompositions.py}):} Runs 18 \texttt{pytest -W error} tests covering random commuting states ($d = 2,3,4,5,7,10$), random genuinely non-commuting projector-arbitrary pairs ($d = 3,4,5,6,8$), rank-deficient $\rho$ and near-degenerate $\sigma$ regression cases, a genuinely non-commuting non-projector block-coupled pair satisfying~\eqref{eq:comm-hyp}, zero-overlap boundary states, adversarial negative controls (rejection of a hypothesis-violating non-commuting pair in $\mathbb{C}^2$ and a numerical check that $4\cos^2(61^\circ) < 1$), and a 5000-trial random $U(3) \times U(3)$ check of~\eqref{eq:var-lb} and~\eqref{eq:delta-gap}.
+\item \textbf{Pure-Init Lean 4.36.0 (\texttt{lean/PuseyRudolph/Basic.lean}):} Formally proves 14 core algebraic theorems over \texttt{Nat}, \texttt{Int}, and \texttt{Fin} with cleared denominators, compiled using \texttt{-DwarningAsError=\allowbreak true}, with zero Mathlib dependencies, zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide} occurrences, and audited standard axiom dependencies contained in $\{\texttt{propext},\allowbreak\ \texttt{Quot.sound}\}$ (no \texttt{Classical.choice}, \texttt{sorryAx}, or compiler-trust axioms). Universal analytic steps over $\mathbb{R}$ and $\mathbb{C}$ (spectral theorem, elementary spectral trace bounds, real-root cubic calculus, and Taylor's theorem) are proved analytically in Sections 2 through 5 and supplemented by finite-instance and sampled numerical checks in Layers (1) through (3).
 \end{enumerate}
 
 \begin{table}[t]
 \centering
-\caption{Exact correspondence between paper theorems and formal/computational verification artifacts. All Lean 4.36.0 declarations are pure-\texttt{Init} proofs over \texttt{Int}/\texttt{Fin} with audited axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$.}
+\caption{Exact correspondence between paper theorems and formal/computational verification artifacts. All Lean 4.36.0 declarations are pure-\texttt{Init} proofs over \texttt{Nat}/\texttt{Int}/\texttt{Fin} with audited axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$.}
 \label{tab:verification}
 \footnotesize
 \begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{6.0cm} >{\raggedright\arraybackslash}p{5.5cm} @{}}
 \toprule
-Paper Result & Lean 4.36.0 Declarations (\texttt{Int}/\texttt{Fin}) & Exact / High-Precision Python Checks \\
+Paper Result & Lean 4.36.0 Declarations (\texttt{Nat}/\texttt{Int}/\texttt{Fin}) & Exact / High-Precision Python Checks \\
 \midrule
 Theorem~\ref{thm:main-unified} (Commuting \& projector-coupled) &
 \texttt{thm1\_bipartite\_convex\_identity}, \texttt{thm1\_phase\_orthogonality\_sq}, \texttt{thm1\_sylvester\_h4\_orth}, \texttt{thm1\_linear\_forest\_size\_bound} &
-\texttt{verify\_zero\_float.py} (exact $d=3,4,5$ commuting + $d=3$ non-commuting projector); \texttt{pytest} ($d \le 10$ random + negative control) \\
+\texttt{verify\_zero\_float.py} (exact $d=3,4,5$ commuting + $d=3$ non-commuting projector); \texttt{pytest} ($d \le 10$ random, rank-deficient, near-degenerate, block-coupled + negative control) \\
 \midrule
 Theorem~\ref{thm:parity} (Even-odd parity dichotomy) &
 \texttt{thm2\_odd\_parity\_obstruction}, \texttt{thm2\_odd\_spectral\_gap}, \texttt{thm2\_trine\_vs\_y\_eigenstates\_exact} &
@@ -544,11 +545,11 @@ Theorem~\ref{thm:parity} (Even-odd parity dichotomy) &
 \midrule
 Theorem~\ref{thm:critical-angle} (Critical angle $\theta^* = \pi/3$) &
 \texttt{thm3\_z3\_bijection\_injective}, \texttt{thm3\_quadratic\_root\_bound}, \texttt{thm3\_critical\_angle\_ineq} &
-\texttt{verify\_zero\_float.py} (symbolic family on $[0,\pi/3]$); \texttt{hp\_check.py} (50-digit check); \texttt{pytest} (boundary + $\theta=61^\circ$ negative control) \\
+\texttt{verify\_zero\_float.py} (symbolic family on $[0,\pi/3]$ + bijection); \texttt{hp\_check.py} (50-digit check); \texttt{pytest} (boundary + $\theta=61^\circ$ check) \\
 \midrule
 Theorem~\ref{thm:quant-gap} (Quantitative variance \& $\Delta$ gap) &
 \texttt{thm4\_boundary\_perfect\_square}, \texttt{thm4\_quartic\_identity}, \texttt{thm4\_cbrt2\_bracket\_and\_gap}, \texttt{thm4\_achieved\_variance\_1\_162} &
-\texttt{verify\_zero\_float.py} (all polynomial identities + rational bracket + $(3,3)$ witness); \texttt{hp\_check.py} (50-digit constants); \texttt{pytest} (5000 random $U(3)\times U(3)$ pairs) \\
+\texttt{verify\_zero\_float.py} (symbolic frame determinants, $4t$-cancellation, quartic, rational bracket + $(3,3)$ witness); \texttt{hp\_check.py} (all 10 Table~\ref{tab:constants} values); \texttt{pytest} (5000 random $U(3)\times U(3)$ pairs) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -556,16 +557,16 @@ Theorem~\ref{thm:quant-gap} (Quantitative variance \& $\Delta$ gap) &
 \appendix
 \section{Self-Contained Exact Parameters, Witnesses, and Constants}\label{app:constants}
 
-Every constant in Table~\ref{tab:constants} is certified symbolically in \texttt{verify\_zero\_float.py} (audited with \texttt{AST\_AUDIT=(0,0,0)}) and verified to 50 decimal digits in \texttt{hp\_check.py} (\texttt{HP\_ALL\_PASS}).
+All closed forms in Table~\ref{tab:constants} are verified symbolically by \texttt{verify/verify\_zero\_float.py} (\texttt{AST\_AUDIT=(0,0,0)}), and all 10 reported 12-decimal-place values are verified at 60-digit working precision (50-digit self-consistency checks and exact 12-decimal-place rounding) by \texttt{verify/hp\_check.py} (\texttt{HP\_ALL\_PASS}).
 
 \begin{table}[ht]
 \centering
-\caption{Exact closed-form expressions and 12-digit decimal evaluations for the witnesses and bounds of Theorems~\ref{thm:parity}, \ref{thm:critical-angle}, and~\ref{thm:quant-gap}.}
+\caption{Exact closed-form expressions and 12-decimal-place evaluations for the witnesses and bounds of Theorems~\ref{thm:parity}, \ref{thm:critical-angle}, and~\ref{thm:quant-gap}.}
 \label{tab:constants}
 \footnotesize
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{6.5cm} >{\raggedright\arraybackslash}p{4.8cm} l @{}}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{6.0cm} >{\raggedright\arraybackslash}p{4.6cm} l @{}}
 \toprule
-Quantity & Exact Closed Form & 12-Digit Value \\
+Quantity & Exact Closed Form & 12-Decimal-Place Value \\
 \midrule
 Critical angle $\theta^*$ (Theorem~\ref{thm:critical-angle}) & $\pi/3$ ($\cos\theta^* = 1/2$, $\Tr = 1/4$) & $1.047197551197$ rad \\
 Quartic minimizer $x^* = m^*$ (Theorem~\ref{thm:quant-gap}) & $2^{1/3} - 1$ & $0.259921049895$ \\
@@ -589,7 +590,7 @@ With $p_0 = p_1 = p_2 = \frac{1}{3}$ and $q_{+,+} = q_{+,-} = q_{-,+} = q_{-,-} 
 \ket{\psi_2} &= \frac{1}{\sqrt{3}}\!\left(1, -\frac{1}{\sqrt{2}}, -\sqrt{\frac{3}{2}}, 0\right)^T, &
 \ket{\phi_{\pm,\alpha}} &= \frac{1}{\sqrt{3}}(0, 1, \pm i, \alpha)^T \quad (\alpha \in \{+1,-1\}).
 \end{align*}
-Every pair satisfies $\lvert\braket{\psi_i}{\phi_{\pm,\alpha}}\rvert^2 = \frac{2}{9} = \Tr(P_1 P_2^{(3)})$, saturating $\Delta_{\max}(P_1, P_2^{(3)}) = \frac{\sqrt{7}}{3}$.
+Every pair satisfies $\lvert\braket{\psi_l}{\phi_{\pm,\alpha}}\rvert^2 = \frac{2}{9} = \Tr(P_1 P_2^{(3)})$ ($l \in \{0,1,2\}$), saturating $\Delta_{\max}(P_1, P_2^{(3)}) = \frac{\sqrt{7}}{3}$.
 
 \paragraph{Explicit non-commuting projector-arbitrary witness in $\mathbb{C}^3$ (Theorem~\ref{thm:main-unified}(b)).}
 Take $\sigma = \diag(\frac{1}{2}, \frac{1}{2}, 0)$ and $\rho = \frac{1}{2}\proj{u_1} + \frac{1}{2}\proj{u_2}$ with $\ket{u_1} = (\frac{\sqrt{3}}{2}, 0, \frac{1}{2})^T$ and $\ket{u_2} = (0, \frac{1}{2}, \frac{\sqrt{3}}{2})^T$. Then $[\rho,\sigma] \neq 0$, $\Tr(\rho\sigma) = \frac{1}{4}$, and the exact $(2,2)$ ensembles $\ket{\psi_\pm} = \frac{1}{\sqrt{2}}(\ket{u_1} \pm i\ket{u_2})$ ($p_\pm = \frac{1}{2}$) and $\ket{\phi_\pm} = \frac{1}{\sqrt{2}}(1, \pm 1, 0)^T$ ($q_\pm = \frac{1}{2}$) satisfy $\lvert\braket{\psi_\alpha}{\phi_\beta}\rvert^2 = \frac{1}{4}$ for all $\alpha, \beta \in \{\pm\}$.
