@@ -3,7 +3,7 @@
   "Unbiased Decompositions of Quantum States: Disproof of the Pusey-Rudolph
    Minimal-Rank Conjecture and All-Dimension Resolution for Commuting and
    Projector-Coupled States"
-  Pure Lean 4.36.0 (Init-only, zero Mathlib, zero sorry/admit/native_decide).
+  Pure Lean 4.36.0 (Init-only, zero Mathlib, standard axioms only).
 -/
 
 namespace PuseyRudolph
