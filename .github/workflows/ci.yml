@@ -1,0 +1,46 @@
+name: Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install sympy mpmath numpy pytest
+      - name: Layer 1 - Zero-float exact verification
+        run: python verify/verify_zero_float.py
+      - name: Layer 2 - 50-digit mpmath verification
+        run: python verify/hp_check.py
+      - name: Layer 3 - Pytest adversarial suite
+        run: pytest -v -W error tests/
+
+  lean-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build Lean 4.36.0 library and audit axioms
+        working-directory: lean
+        run: |
+          if grep -rnE "\bsorry\b|\badmit\b|\bnative_decide\b" PuseyRudolph/ AuditAxioms.lean; then
+            echo "Found banned tactic/keyword"
+            exit 1
+          fi
+          lake build
+          lake env lean AuditAxioms.lean > axioms.txt
+          cat axioms.txt
+          if grep -E "Classical\.choice|sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler" axioms.txt; then
+            echo "Unexpected axiom detected"
+            exit 1
+          fi

@@ -1,0 +1,16 @@
+import PuseyRudolph.Basic
+
+#print axioms PuseyRudolph.thm1_bipartite_convex_identity
+#print axioms PuseyRudolph.thm1_phase_orthogonality_sq
+#print axioms PuseyRudolph.thm1_sylvester_h4_orth
+#print axioms PuseyRudolph.thm1_linear_forest_size_bound
+#print axioms PuseyRudolph.thm2_odd_parity_obstruction
+#print axioms PuseyRudolph.thm2_odd_spectral_gap
+#print axioms PuseyRudolph.thm2_trine_vs_y_eigenstates_exact
+#print axioms PuseyRudolph.thm3_z3_bijection_injective
+#print axioms PuseyRudolph.thm3_quadratic_root_bound
+#print axioms PuseyRudolph.thm3_critical_angle_ineq
+#print axioms PuseyRudolph.thm4_boundary_perfect_square
+#print axioms PuseyRudolph.thm4_quartic_identity
+#print axioms PuseyRudolph.thm4_cbrt2_bracket_and_gap
+#print axioms PuseyRudolph.thm4_achieved_variance_1_162
